@@ -1,0 +1,70 @@
+/* Modern Web Guidance: mobile-first ergonomics, safe areas, native dialog containment */
+:root {
+  --target-size: 44px;
+}
+
+html {
+  scroll-padding-bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px));
+}
+
+body {
+  overflow-wrap: break-word;
+  -webkit-tap-highlight-color: transparent;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+p,
+li {
+  text-wrap: pretty;
+}
+
+/* Keep form controls >= 16px to prevent iOS Safari auto-zoom */
+input,
+select,
+textarea {
+  font: inherit;
+  font-size: max(1rem, 1em);
+}
+
+:where(button, select, textarea, input:not([type="checkbox"], [type="radio"]), nav a) {
+  min-block-size: var(--target-size);
+}
+
+:where(button, a, input, select, textarea):focus-visible {
+  outline: 2px solid #059669;
+  outline-offset: 2px;
+}
+
+/* Native modal dialog scroll containment & backdrop */
+dialog:modal {
+  overscroll-behavior: contain;
+  margin: auto;
+  max-width: min(calc(100vw - 1.5rem), 26rem);
+  width: 100%;
+  border: 0;
+  padding: 0;
+  background: transparent;
+}
+
+dialog::backdrop {
+  background: rgba(15, 23, 42, 0.55);
+  backdrop-filter: blur(3px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+/* Bottom navigation safe-area padding */
+.safe-bottom-nav {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom, 0px));
+  padding-left: max(0.5rem, env(safe-area-inset-left, 0px));
+  padding-right: max(0.5rem, env(safe-area-inset-right, 0px));
+}
+
+.safe-top-header {
+  padding-top: max(0.75rem, env(safe-area-inset-top, 0px));
+}
