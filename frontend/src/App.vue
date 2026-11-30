@@ -6,6 +6,7 @@
       <router-view @toast="showToast" />
     </main>
 
+    <InstallPwaBanner />
     <BottomNav />
   </div>
 </template>
@@ -14,6 +15,7 @@
 import { reactive } from 'vue'
 import BottomNav from './components/BottomNav.vue'
 import ToastBanner from './components/ToastBanner.vue'
+import InstallPwaBanner from './components/InstallPwaBanner.vue'
 
 const toast = reactive({
   message: '',
