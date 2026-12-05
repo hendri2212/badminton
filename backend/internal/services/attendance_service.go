@@ -130,7 +130,7 @@ func (s *AttendanceService) GetDashboardSummary() (*models.DashboardSummary, err
 	if err != nil {
 		return nil, err
 	}
-	memberStats, err := s.attendanceRepo.GetMemberAttendanceStats(6)
+	memberStats, err := s.attendanceRepo.GetMemberAttendanceStats(0)
 	if err != nil {
 		return nil, err
 	}
